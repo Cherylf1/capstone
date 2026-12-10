@@ -1,5 +1,7 @@
 # FraudGuard · AI 反诈短信智能拦截系统
 
+**中文 | [English](README.en.md)**
+
 本地部署的短信反诈系统。每条短信在本机完成「规则引擎 → 小型分类模型 → 本地大模型」三级检测，输出风险分与诈骗类型，命中则拦截并上报到本地模拟举报平台。推理、检索和数据落库都不出本机；唯一的对外行为是高危邮件提醒（经 SMTP 中继）。
 
 Ollama 不可用时自动降级为纯规则 + 分类器检测，服务不中断。
@@ -73,6 +75,13 @@ ollama pull nomic-embed-text     # 可省略，缺失时回退到 qwen2.5
 ### 3. MySQL（账户库，可选）
 
 配置环境变量 `MYSQL_HOST` / `MYSQL_PORT` / `MYSQL_USER` / `MYSQL_PASSWORD` / `MYSQL_DATABASE`（默认库名 `fraud_system`），首次连接会自动建库建表。不配 MySQL 时检测照常可用，只有注册和登录不可用。
+
+```powershell
+$env:MYSQL_PASSWORD="你的MySQL密码"
+$env:JWT_SECRET="一串足够长的随机字符串"
+```
+
+`JWT_SECRET` 不设也不会崩，但服务每次重启都会生成新的临时密钥，之前发出的 Token 会全部失效，所以正式使用前务必显式设置。
 
 ### 4. 启动（两个终端）
 
@@ -171,7 +180,7 @@ fraud_system.db            SQLite 主库（含 .db-wal / .db-shm，WAL 模式备
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `MYSQL_HOST` `MYSQL_PORT` `MYSQL_USER` `MYSQL_PASSWORD` `MYSQL_DATABASE` | — | 账户库连接 |
-| `JWT_SECRET` | 代码内默认值 | **部署前必须更换** |
+| `JWT_SECRET` | 未设置时启动随机生成 | **部署前必须显式设置**，否则服务重启后 token 全部失效 |
 | `JWT_EXPIRE_HOURS` | 24 | Token 有效期 |
 | `MAX_LOGIN_ATTEMPTS` / `LOCKOUT_MINUTES` | 5 / 15 | 登录失败锁定策略 |
 | `OLLAMA_URL` | `http://localhost:11434` | 本地模型地址 |
@@ -199,7 +208,7 @@ fraud_system.db            SQLite 主库（含 .db-wal / .db-shm，WAL 模式备
 
 ## 安全与部署注意
 
-1. `auth.py` 中的 MySQL 密码和 `JWT_SECRET` 仍是硬编码默认值，交付或部署前请改为环境变量并轮换（邮件模块已完成环境变量改造）
+1. 数据库密码、`JWT_SECRET`、SMTP 授权码均已改为环境变量读取，仓库内不含真实凭证；克隆后需自行配置（见「快速开始」）
 2. `fraud_system.db` 以明文存储短信内容与举报记录，演示、截图、提交前请清空真实数据
 3. `app.py` 绑定 `0.0.0.0:8080`，公网部署前应改为回环地址，并加反向代理与 HTTPS
 4. 仓库目前没有 LICENSE 文件，`sample/` 数据的版权限制以数据集原始协议为准

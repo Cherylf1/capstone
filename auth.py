@@ -9,21 +9,26 @@ import jwt
 import datetime
 import re
 import os
+import secrets
 from typing import Optional
 
 # ========== MySQL 配置 ==========
-# 修改这里的配置以连接你的 MySQL 数据库
+# 全部通过环境变量注入，仓库中不含任何真实账号密码
 MYSQL_CONFIG = {
     "host": os.environ.get("MYSQL_HOST", "localhost"),
     "port": int(os.environ.get("MYSQL_PORT", "3306")),
     "user": os.environ.get("MYSQL_USER", "root"),
-    "password": os.environ.get("MYSQL_PASSWORD", "fyy161200"),
+    "password": os.environ.get("MYSQL_PASSWORD", ""),
     "database": os.environ.get("MYSQL_DATABASE", "fraud_system"),
     "charset": "utf8mb4",
 }
 
-# JWT 密钥（生产环境应通过环境变量设置，不要硬编码）
-JWT_SECRET = os.environ.get("JWT_SECRET", "fraud-detection-system-secret-key-2026-change-me")
+# JWT 密钥：必须通过环境变量设置。缺失时生成一次性随机密钥（服务重启后旧 token 失效）
+JWT_SECRET = os.environ.get("JWT_SECRET", "")
+if not JWT_SECRET:
+    JWT_SECRET = secrets.token_urlsafe(48)
+    print("[Auth] JWT_SECRET not set, generated an ephemeral key; tokens will be invalid after restart. "
+          "Set the JWT_SECRET environment variable before deployment.")
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_HOURS = 24  # token 24小时过期
 

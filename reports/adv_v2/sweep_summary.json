@@ -1,0 +1,93 @@
+{
+  "seed": 20261123,
+  "n_fraud": 173,
+  "n_normal": 100,
+  "backends": {
+    "binary": "bert",
+    "type": true
+  },
+  "thresholds": {
+    "high_fraud": 0.95,
+    "low_fraud": 0.05
+  },
+  "clean": {
+    "fraud": {
+      "family": "None",
+      "strength": "clean",
+      "set": "fraud",
+      "n": 173,
+      "rule_raw": 0.0289,
+      "rule_norm": 0.0289,
+      "bert_raw": 1.0,
+      "bert_norm": 1.0,
+      "combo_raw": 1.0,
+      "combo_norm": 1.0,
+      "mean_prob_raw": 0.9999,
+      "mean_prob_norm": 0.9999,
+      "type_acc": 0.9884,
+      "recovery": 1.0,
+      "flip": 0.0
+    },
+    "normal": {
+      "family": "None",
+      "strength": "clean",
+      "set": "normal",
+      "n": 100,
+      "rule_raw": 0.0,
+      "rule_norm": 0.0,
+      "bert_raw": 0.0,
+      "bert_norm": 0.0,
+      "combo_raw": 0.0,
+      "combo_norm": 0.0,
+      "mean_prob_raw": 0.0001,
+      "mean_prob_norm": 0.0001,
+      "type_acc": null,
+      "recovery": null,
+      "flip": null
+    },
+    "type_accuracy": 0.9884
+  },
+  "worst_combo_norm": [
+    {
+      "family": "Deletion",
+      "strength": "strong",
+      "combo_norm": 0.9769,
+      "combo_raw": 0.9769,
+      "type_acc": 0.9653,
+      "flip": 0.0231
+    },
+    {
+      "family": "None",
+      "strength": "clean",
+      "combo_norm": 1.0,
+      "combo_raw": 1.0,
+      "type_acc": 0.9884,
+      "flip": 0.0
+    },
+    {
+      "family": "Homoglyph",
+      "strength": "medium",
+      "combo_norm": 1.0,
+      "combo_raw": 1.0,
+      "type_acc": 0.9884,
+      "flip": 0.0
+    },
+    {
+      "family": "Homoglyph",
+      "strength": "weak",
+      "combo_norm": 1.0,
+      "combo_raw": 1.0,
+      "type_acc": 0.9884,
+      "flip": 0.0
+    },
+    {
+      "family": "Zero-width",
+      "strength": "weak",
+      "combo_norm": 1.0,
+      "combo_raw": 1.0,
+      "type_acc": 0.9884,
+      "flip": 0.0
+    }
+  ],
+  "elapsed_seconds": 707.5
+}

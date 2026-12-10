@@ -1,0 +1,39 @@
+{
+  "n_screened": 173,
+  "n_attacked": 173,
+  "seed": 20261123,
+  "model": "D:\\capstone\\Project\\models\\bert-sms-fraud-v2",
+  "per_budget": [
+    {
+      "rate": 0.05,
+      "n": 173,
+      "mean_base_prob": 0.9999,
+      "mean_attacked_prob": 0.9819,
+      "band_evasion": 0.0231,
+      "label_flip": 0.0173,
+      "rule_survival": 0.0,
+      "mean_budget": 2.9884
+    },
+    {
+      "rate": 0.1,
+      "n": 173,
+      "mean_base_prob": 0.9999,
+      "mean_attacked_prob": 0.9469,
+      "band_evasion": 0.0636,
+      "label_flip": 0.052,
+      "rule_survival": 0.0,
+      "mean_budget": 5.948
+    },
+    {
+      "rate": 0.2,
+      "n": 173,
+      "mean_base_prob": 0.9999,
+      "mean_attacked_prob": 0.8147,
+      "band_evasion": 0.2139,
+      "label_flip": 0.1908,
+      "rule_survival": 0.0,
+      "mean_budget": 11.7746
+    }
+  ],
+  "note": "Only messages already auto-flagged above the 0.95 band are attacked. Candidates are restricted to the 4,000 most frequent Chinese characters in the sampled messages; substitutions are chosen by embedding-gradient descent on the fraud logit."
+}

@@ -1,0 +1,33 @@
+# ---- Python ----
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- IDE ----
+.idea/
+.vscode/
+
+# ---- 模型权重（体积过大，建议放 Release / 网盘，不要进 Git）----
+models/
+
+# ---- 数据库与运行时产物 ----
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# ---- 大体积缓存 / 中间文件 ----
+rag_embeddings_cache.json
+*.log
+*.bak
+*.bak_*
+
+# ---- 系统文件 ----
+Thumbs.db
+desktop.ini
+.DS_Store

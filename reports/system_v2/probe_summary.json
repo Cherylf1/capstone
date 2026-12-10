@@ -1,0 +1,25 @@
+{
+  "seed": 20261123,
+  "binary_backend": "bert",
+  "n": 80,
+  "n_fraud": 64,
+  "n_normal": 16,
+  "accuracy": 1.0,
+  "detection_rate": 1.0,
+  "false_positive_rate": 0.0,
+  "layers": {
+    "ml_classifier": 78,
+    "rule_engine": 2
+  },
+  "risk_bands": {
+    "高": 64,
+    "低": 16
+  },
+  "canonical_changed": 0,
+  "latency_ms": {
+    "median": 33.3,
+    "mean": 160.8,
+    "p95": 38.2,
+    "max": 7919.7
+  }
+}

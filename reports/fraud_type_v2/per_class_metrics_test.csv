@@ -1,0 +1,5 @@
+class,precision,recall,f1,support
+Impersonating Police,0.9898,0.975,0.9824,200
+Loan Scam,0.9797,0.965,0.9723,200
+Impersonating Customer Service,0.9387,0.995,0.966,200
+Impersonating Acquaintance,1.0,0.97,0.9848,200

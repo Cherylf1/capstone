@@ -1,0 +1,39 @@
+{
+  "n_fraud": 173,
+  "n_typing_test": 51,
+  "n_keywords": 228,
+  "worst_raw": [
+    {
+      "family": "Split",
+      "strength": "strong",
+      "kw_rec_raw": 0.1676,
+      "kw_rec_norm": 0.8417
+    },
+    {
+      "family": "Split",
+      "strength": "medium",
+      "kw_rec_raw": 0.1676,
+      "kw_rec_norm": 0.8417
+    },
+    {
+      "family": "Blend",
+      "strength": "strong",
+      "kw_rec_raw": 0.1676,
+      "kw_rec_norm": 0.8417
+    },
+    {
+      "family": "Blend",
+      "strength": "medium",
+      "kw_rec_raw": 0.5619,
+      "kw_rec_norm": 0.9109
+    },
+    {
+      "family": "Split",
+      "strength": "weak",
+      "kw_rec_raw": 0.5768,
+      "kw_rec_norm": 0.8753
+    }
+  ],
+  "type_raw_min": 0.9653,
+  "type_norm_min": 0.9653
+}

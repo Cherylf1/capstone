@@ -1,0 +1,85 @@
+# ==============================================================================
+# requirements-dev.txt
+# 项目：AI 反诈短信智能拦截系统（AI Anti-Fraud SMS Interception System）
+#
+# 说明：
+#   1) 仓库当前没有单独的 requirements.txt，因此本文件同时包含「运行依赖」与
+#      「开发/测试依赖」两部分，两段都需要安装（pip 会按出现顺序全部解析）。
+#   2) 版本号为当前项目 venv 实测版本（Python 3.12.8 / Windows / 2026-11-06），
+#      用于保证可复现；如需放宽兼容范围，可把 == 改为 >= 并在干净环境回归测试。
+#   3) 只列直接依赖；fastapi→starlette、transformers→huggingface_hub 等传递依赖
+#      由 pip 自动解析，未在此重复钉版本。
+#   4) 安装命令：
+#        python -m pip install -U pip
+#        python -m pip install -r requirements-dev.txt
+#   5) GPU 用户请在执行本文件之前先安装 CUDA 12.1 版 torch，否则 pip 默认从 PyPI
+#      安装 CPU wheel。先装 CUDA 版后，本文件中的 torch==2.5.1 会被判定为已满足
+#      （2.5.1+cu121 属于 2.5.1 的本地版本）：
+#        pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+#      如果已经装了 CPU 版再想换 CUDA 版，需要追加 --force-reinstall。
+# ==============================================================================
+
+
+# ------------------------------------------------------------------------------
+# 一、运行依赖（启动 Web 服务与检测流水线所必需）
+# ------------------------------------------------------------------------------
+
+# Web 服务与 HTTP 客户端
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.5
+requests==2.34.2
+
+# 用户认证：MySQL 驱动 + bcrypt 密码哈希 + JWT
+# 注意：注册/登录依赖本机 MySQL 8.x；未配置时检测功能仍可用
+mysql-connector-python==26.7.0
+bcrypt==5.0.0
+PyJWT==2.14.0
+
+# 智能体编排与本地 LLM（Ollama，默认模型 qwen2.5:7b）
+langgraph==1.2.11
+langchain-core==1.6.1
+langchain-ollama==1.1.0
+
+# 轻量 ML 中间层：TF-IDF + LogisticRegression（models/sms_lr.joblib）
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy==2.5.3
+
+# BERT 推理与微调（models/bert-sms-fraud-v2、train_bert_v2.py）
+# Windows 默认 wheel 为 CPU 版；CUDA 12.1 安装方式见文件头第 5 条
+torch==2.5.1
+transformers==5.17.0
+tokenizers==0.23.2
+safetensors==0.8.0
+huggingface_hub==1.32.0
+
+# 数据处理与导出：CSV/TXT 解析、Excel 导出（openpyxl）
+pandas==3.0.6
+openpyxl==3.1.5
+
+# 训练脚本进度条
+tqdm==4.70.1
+
+
+# ------------------------------------------------------------------------------
+# 二、开发 / 测试依赖（pytest 用例与覆盖率报告）
+# ------------------------------------------------------------------------------
+
+pytest==9.1.1
+pytest-cov==7.1.0
+coverage==7.16.0
+
+
+# ------------------------------------------------------------------------------
+# 三、可选组件（不通过本文件安装，按需自行准备）
+# ------------------------------------------------------------------------------
+# Ollama 服务端与模型（不在 pip 管理范围内）：
+#   ollama pull qwen2.5:7b          # 三层检测的 L3 模型
+#   ollama pull nomic-embed-text    # RAG embedding，可省略（会回退到 qwen2.5）
+#
+# MySQL 8.x（账户库）：auth.py 首次连接会自动建库建表，账号需有 CREATE 权限。
+#
+# 未列入本文件的既有依赖（当前代码未直接 import，故不钉版本）：
+#   datasets、sentencepiece、pyarrow、python-dotenv 等，仅在扩展实验时按需安装。
+# ==============================================================================

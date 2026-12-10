@@ -1,0 +1,16 @@
+﻿index,bert_prob_before,predicted_fraud,correct,detect_layer,fraud_type,risk_level,confidence,latency_ms
+115,0.8774,True,True,ml+llm_fusion,Impersonating Acquaintance,高,0.877,11143.2
+95,0.8633,True,True,ml+llm_fusion,Loan Scam,高,0.863,5979.9
+154,0.9396,True,True,ml+llm_fusion,Impersonating Acquaintance,高,0.94,3859.4
+16,0.0565,False,False,ml+llm_fusion,Normal,低,0.057,3463.6
+22,0.6698,True,True,ml+llm_fusion,Impersonating Customer Service,高,0.85,5282.3
+69,0.0979,True,True,ml+llm_fusion,Loan Scam,高,0.85,3777.4
+71,0.0521,True,True,ml+llm_fusion,Loan Scam,高,0.92,3745.9
+73,0.4194,False,False,ml+llm_fusion,Normal,低,0.419,5709.7
+92,0.1213,True,True,ml+llm_fusion,Loan Scam,高,0.85,3618.3
+111,0.907,True,True,ml+llm_fusion,Impersonating Acquaintance,高,0.907,3610.4
+122,0.4102,True,True,ml+llm_fusion,Impersonating Customer Service,高,0.85,5816.8
+147,0.2982,False,False,ml+llm_fusion,Normal,低,0.298,3640.8
+154,0.0573,True,True,ml+llm_fusion,Impersonating Acquaintance,高,0.85,3648.3
+159,0.8893,True,True,ml+llm_fusion,Impersonating Customer Service,高,0.889,5697.2
+167,0.8641,True,True,ml+llm_fusion,Impersonating Customer Service,高,0.864,3613.1

@@ -1,0 +1,4 @@
+﻿split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted
+train,0.9992,0.9992,0.9992,0.9992,0.9992
+val,0.9737,0.9745,0.9737,0.9738,0.9738
+test,0.9762,0.9771,0.9762,0.9764,0.9764

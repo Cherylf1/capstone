@@ -1,0 +1,61 @@
+﻿group,expect_fraud,predicted_fraud,correct,detect_layer,type_layer,fraud_type,family,type_correct,risk_level,risk_score,confidence,normalized_changed,latency_ms
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,False,6765.4
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Customer Service,Impersonating Customer Service,True,高,75.0,1.0,False,40.9
+fraud-clean,True,True,True,ml_classifier,four_class,Loan Scam,Loan Scam,True,高,75.0,1.0,False,35.5
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,False,31.2
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Customer Service,Impersonating Customer Service,True,高,75.0,1.0,False,33.4
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,False,32.6
+fraud-clean,True,True,True,rule_engine,rule_engine,Impersonating Police,Impersonating Police,True,高,70.5,0.85,False,0.6
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Acquaintance,Impersonating Acquaintance,True,高,75.0,1.0,False,37.0
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,False,34.3
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,False,33.9
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,False,34.8
+fraud-clean,True,True,True,ml_classifier,four_class,Loan Scam,Loan Scam,True,高,75.0,1.0,False,33.3
+fraud-clean,True,True,True,ml_classifier,four_class,Loan Scam,Loan Scam,True,高,75.0,1.0,False,32.0
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,False,32.8
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,False,34.6
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Acquaintance,Impersonating Acquaintance,True,高,75.0,1.0,False,34.4
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Acquaintance,Impersonating Acquaintance,True,高,75.0,1.0,False,34.7
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Acquaintance,Impersonating Acquaintance,True,高,75.0,1.0,False,32.4
+fraud-clean,True,True,True,ml_classifier,four_class,Loan Scam,Loan Scam,True,高,75.0,1.0,False,34.9
+fraud-clean,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,False,35.1
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,True,34.9
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Customer Service,Impersonating Customer Service,True,高,75.0,1.0,True,34.8
+fraud-blend,True,True,True,ml_classifier,four_class,Loan Scam,Loan Scam,True,高,75.0,1.0,True,34.3
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,True,36.4
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Customer Service,Impersonating Customer Service,True,高,75.0,1.0,True,37.2
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,True,38.2
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,True,36.3
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Acquaintance,Impersonating Acquaintance,True,高,75.0,1.0,True,37.4
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,True,36.4
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,True,34.8
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,True,36.4
+fraud-blend,True,True,True,ml_classifier,four_class,Loan Scam,Loan Scam,True,高,75.0,1.0,True,37.4
+fraud-blend,True,True,True,ml_classifier,four_class,Loan Scam,Loan Scam,True,高,75.0,1.0,True,37.3
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,True,35.8
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,True,36.1
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Acquaintance,Impersonating Acquaintance,True,高,75.0,1.0,True,34.7
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Acquaintance,Impersonating Acquaintance,True,高,75.0,1.0,True,37.7
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Acquaintance,Impersonating Acquaintance,True,高,75.0,1.0,True,34.9
+fraud-blend,True,True,True,ml_classifier,four_class,Loan Scam,Loan Scam,True,高,75.0,1.0,True,37.2
+fraud-blend,True,True,True,ml_classifier,four_class,Impersonating Police,Impersonating Police,True,高,75.0,1.0,True,36.0
+normal-clean,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,False,34.3
+normal-clean,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,False,31.7
+normal-clean,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,False,27.2
+normal-clean,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,False,31.8
+normal-clean,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,False,34.7
+normal-clean,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,False,34.5
+normal-clean,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,False,19.2
+normal-clean,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,False,33.9
+normal-clean,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,False,34.6
+normal-clean,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,False,35.4
+normal-blend,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,True,35.6
+normal-blend,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,True,31.3
+normal-blend,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,True,28.2
+normal-blend,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,True,32.0
+normal-blend,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,True,35.1
+normal-blend,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,True,36.5
+normal-blend,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,True,19.3
+normal-blend,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,True,32.5
+normal-blend,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,True,35.5
+normal-blend,False,False,True,ml_classifier,,Normal,,,低,25.0,1.0,True,34.5

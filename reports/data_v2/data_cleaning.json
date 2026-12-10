@@ -1,0 +1,81 @@
+{
+  "cleaning": {
+    "min_length": 6,
+    "canonicalize": true,
+    "steps": [
+      "decode utf-8/gbk/utf-8-sig",
+      "strip",
+      "drop empty",
+      "drop len<=5",
+      "nfkc + strip format/emoji + confusable fold + opencc t2s + split-keyword repair + whitespace collapse",
+      "drop exact duplicates after canonicalisation",
+      "drop cross-label conflicts"
+    ]
+  },
+  "binary": {
+    "stats": {
+      "raw": 11773,
+      "dropped_empty": 0,
+      "dropped_short": 23,
+      "canonical_changed": 11358,
+      "dropped_duplicate": 202,
+      "dropped_conflict": 0,
+      "kept": 11548,
+      "per_class": {
+        "0": 7551,
+        "1": 3997
+      }
+    },
+    "splits": {
+      "train": {
+        "0": 4530,
+        "1": 2398
+      },
+      "val": {
+        "0": 1510,
+        "1": 800
+      },
+      "test": {
+        "0": 1511,
+        "1": 799
+      }
+    }
+  },
+  "four_class": {
+    "stats": {
+      "raw": 4000,
+      "dropped_empty": 0,
+      "dropped_short": 0,
+      "canonical_changed": 3997,
+      "dropped_duplicate": 3,
+      "dropped_conflict": 0,
+      "kept": 3997,
+      "per_class": {
+        "Impersonating Police": 999,
+        "Loan Scam": 1000,
+        "Impersonating Customer Service": 999,
+        "Impersonating Acquaintance": 999
+      }
+    },
+    "splits": {
+      "train": {
+        "Impersonating Police": 599,
+        "Loan Scam": 600,
+        "Impersonating Acquaintance": 600,
+        "Impersonating Customer Service": 599
+      },
+      "val": {
+        "Impersonating Police": 200,
+        "Impersonating Acquaintance": 199,
+        "Loan Scam": 200,
+        "Impersonating Customer Service": 200
+      },
+      "test": {
+        "Impersonating Customer Service": 200,
+        "Impersonating Acquaintance": 200,
+        "Loan Scam": 200,
+        "Impersonating Police": 200
+      }
+    }
+  }
+}

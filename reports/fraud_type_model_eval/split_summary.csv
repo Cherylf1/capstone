@@ -1,0 +1,4 @@
+﻿split,Impersonating Police,Loan Scam,Impersonating Customer Service,Impersonating Acquaintance,total
+train,599,600,599,600,2398
+val,200,200,200,199,799
+test,200,200,200,200,800

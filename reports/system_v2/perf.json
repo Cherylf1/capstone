@@ -1,0 +1,14 @@
+{
+  "n": 80,
+  "cold_start_ms": 2161.4,
+  "median_ms": 32.6,
+  "mean_ms": 30.1,
+  "p95_ms": 35.5,
+  "max_ms": 37.4,
+  "throughput_msg_per_s": 33.19,
+  "layers": {
+    "ml_classifier": 77,
+    "rule_engine": 3
+  },
+  "note": "Single process, sequential, warm model, local language model available."
+}

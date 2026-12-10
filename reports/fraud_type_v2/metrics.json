@@ -1,0 +1,204 @@
+{
+  "cleaning": {
+    "min_length": 6,
+    "canonicalize": true,
+    "steps": [
+      "decode utf-8/gbk/utf-8-sig",
+      "strip",
+      "drop empty",
+      "drop len<=5",
+      "nfkc + strip format/emoji + confusable fold + opencc t2s + split-keyword repair + whitespace collapse",
+      "drop exact duplicates after canonicalisation",
+      "drop cross-label conflicts"
+    ]
+  },
+  "dataset": {
+    "stats": {
+      "raw": 4000,
+      "dropped_empty": 0,
+      "dropped_short": 0,
+      "canonical_changed": 3997,
+      "dropped_duplicate": 3,
+      "dropped_conflict": 0,
+      "kept": 3997,
+      "per_class": {
+        "Impersonating Police": 999,
+        "Loan Scam": 1000,
+        "Impersonating Customer Service": 999,
+        "Impersonating Acquaintance": 999
+      }
+    },
+    "splits": {
+      "train": {
+        "Impersonating Police": 599,
+        "Loan Scam": 600,
+        "Impersonating Acquaintance": 600,
+        "Impersonating Customer Service": 599
+      },
+      "val": {
+        "Impersonating Police": 200,
+        "Impersonating Acquaintance": 199,
+        "Loan Scam": 200,
+        "Impersonating Customer Service": 200
+      },
+      "test": {
+        "Impersonating Customer Service": 200,
+        "Impersonating Acquaintance": 200,
+        "Loan Scam": 200,
+        "Impersonating Police": 200
+      }
+    }
+  },
+  "best_C": 2.0,
+  "metrics": {
+    "train": {
+      "accuracy": 0.9992,
+      "precision_macro": 0.9992,
+      "recall_macro": 0.9992,
+      "f1_macro": 0.9992,
+      "f1_weighted": 0.9992
+    },
+    "val": {
+      "accuracy": 0.9737,
+      "precision_macro": 0.9745,
+      "recall_macro": 0.9737,
+      "f1_macro": 0.9738,
+      "f1_weighted": 0.9738
+    },
+    "test": {
+      "accuracy": 0.9762,
+      "precision_macro": 0.9771,
+      "recall_macro": 0.9762,
+      "f1_macro": 0.9764,
+      "f1_weighted": 0.9764
+    }
+  },
+  "overfitting": {
+    "gap_val": 0.0254,
+    "gap_test": 0.0228,
+    "max_gap": 0.0254
+  },
+  "cv_f1_macro_mean": 0.9732,
+  "cv_f1_macro_std": 0.0036,
+  "learning_curve": {
+    "sizes": [
+      191,
+      537,
+      882,
+      1227,
+      1572,
+      1918
+    ],
+    "train_f1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9999,
+      0.9998
+    ],
+    "val_f1": [
+      0.9437,
+      0.9581,
+      0.9647,
+      0.9672,
+      0.968,
+      0.9713
+    ]
+  },
+  "hyperparameter_search": [
+    {
+      "C": 0.5,
+      "train_f1_macro": 0.9904,
+      "val_f1_macro": 0.9675,
+      "gap_f1": 0.0229
+    },
+    {
+      "C": 1.0,
+      "train_f1_macro": 0.9958,
+      "val_f1_macro": 0.9725,
+      "gap_f1": 0.0233
+    },
+    {
+      "C": 2.0,
+      "train_f1_macro": 0.9992,
+      "val_f1_macro": 0.9738,
+      "gap_f1": 0.0254
+    },
+    {
+      "C": 5.0,
+      "train_f1_macro": 1.0,
+      "val_f1_macro": 0.9738,
+      "gap_f1": 0.0262
+    },
+    {
+      "C": 10.0,
+      "train_f1_macro": 1.0,
+      "val_f1_macro": 0.9738,
+      "gap_f1": 0.0262
+    },
+    {
+      "C": 20.0,
+      "train_f1_macro": 1.0,
+      "val_f1_macro": 0.9738,
+      "gap_f1": 0.0262
+    }
+  ],
+  "per_class_test": [
+    {
+      "class": "Impersonating Police",
+      "precision": 0.9898,
+      "recall": 0.975,
+      "f1": 0.9824,
+      "support": 200
+    },
+    {
+      "class": "Loan Scam",
+      "precision": 0.9797,
+      "recall": 0.965,
+      "f1": 0.9723,
+      "support": 200
+    },
+    {
+      "class": "Impersonating Customer Service",
+      "precision": 0.9387,
+      "recall": 0.995,
+      "f1": 0.966,
+      "support": 200
+    },
+    {
+      "class": "Impersonating Acquaintance",
+      "precision": 1.0,
+      "recall": 0.97,
+      "f1": 0.9848,
+      "support": 200
+    }
+  ],
+  "confusion_matrix": [
+    [
+      195,
+      1,
+      4,
+      0
+    ],
+    [
+      2,
+      193,
+      5,
+      0
+    ],
+    [
+      0,
+      1,
+      199,
+      0
+    ],
+    [
+      0,
+      2,
+      4,
+      194
+    ]
+  ],
+  "elapsed_seconds": 60.3
+}

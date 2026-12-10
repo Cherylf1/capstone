@@ -1,0 +1,57 @@
+{
+  "llm_available": true,
+  "binary_backend": "bert",
+  "thresholds": {
+    "high": 0.95,
+    "low": 0.05
+  },
+  "overall": {
+    "n": 60,
+    "accuracy": 1.0,
+    "detection_rate": 1.0,
+    "false_positive_rate": 0.0
+  },
+  "groups": {
+    "fraud-blend": {
+      "n": 20,
+      "accuracy": 1.0,
+      "mean_latency_ms": 36.2,
+      "median_latency_ms": 36.3,
+      "p95_latency_ms": 37.7
+    },
+    "fraud-clean": {
+      "n": 20,
+      "accuracy": 1.0,
+      "mean_latency_ms": 369.2,
+      "median_latency_ms": 34.3,
+      "p95_latency_ms": 377.1
+    },
+    "normal-blend": {
+      "n": 10,
+      "accuracy": 1.0,
+      "mean_latency_ms": 32.0,
+      "median_latency_ms": 33.5,
+      "p95_latency_ms": 36.1
+    },
+    "normal-clean": {
+      "n": 10,
+      "accuracy": 1.0,
+      "mean_latency_ms": 31.7,
+      "median_latency_ms": 34.1,
+      "p95_latency_ms": 35.1
+    }
+  },
+  "layers": {
+    "ml_classifier": 59,
+    "rule_engine": 1
+  },
+  "type_accuracy": 1.0,
+  "type_n": 40,
+  "latency": {
+    "median": 34.8,
+    "p95": 37.7,
+    "mean": 145.8,
+    "max": 6765.4
+  },
+  "canonicalisation_changed": 30
+}

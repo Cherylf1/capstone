@@ -1,0 +1,194 @@
+{
+  "dedup_total": 3997,
+  "class_counts": {
+    "Impersonating Police": 999,
+    "Loan Scam": 1000,
+    "Impersonating Customer Service": 999,
+    "Impersonating Acquaintance": 999
+  },
+  "split_counts": {
+    "train": {
+      "Impersonating Police": 599,
+      "Loan Scam": 600,
+      "Impersonating Customer Service": 599,
+      "Impersonating Acquaintance": 600
+    },
+    "val": {
+      "Impersonating Police": 200,
+      "Loan Scam": 200,
+      "Impersonating Customer Service": 200,
+      "Impersonating Acquaintance": 199
+    },
+    "test": {
+      "Impersonating Police": 200,
+      "Loan Scam": 200,
+      "Impersonating Customer Service": 200,
+      "Impersonating Acquaintance": 200
+    }
+  },
+  "best_C": 2.0,
+  "metrics": {
+    "train": {
+      "accuracy": 0.9992,
+      "precision_macro": 0.9992,
+      "recall_macro": 0.9992,
+      "f1_macro": 0.9992,
+      "f1_weighted": 0.9992
+    },
+    "val": {
+      "accuracy": 0.9737,
+      "precision_macro": 0.9745,
+      "recall_macro": 0.9737,
+      "f1_macro": 0.9738,
+      "f1_weighted": 0.9738
+    },
+    "test": {
+      "accuracy": 0.9762,
+      "precision_macro": 0.9771,
+      "recall_macro": 0.9762,
+      "f1_macro": 0.9764,
+      "f1_weighted": 0.9764
+    }
+  },
+  "overfitting": {
+    "gap_val": 0.0254,
+    "gap_test": 0.0228,
+    "max_gap": 0.0254,
+    "verdict": "检测到轻微过拟合倾向，但验证集与测试集一致，泛化稳定（可接受）",
+    "verdict_en": "Mild overfitting tendency, stable generalization"
+  },
+  "cv_f1_macro_mean": 0.9729,
+  "cv_f1_macro_std": 0.0085,
+  "per_class_test": [
+    {
+      "class": "Impersonating Police",
+      "precision": 0.9898,
+      "recall": 0.975,
+      "f1": 0.9824,
+      "support": 200
+    },
+    {
+      "class": "Loan Scam",
+      "precision": 0.9797,
+      "recall": 0.965,
+      "f1": 0.9723,
+      "support": 200
+    },
+    {
+      "class": "Impersonating Customer Service",
+      "precision": 0.9387,
+      "recall": 0.995,
+      "f1": 0.966,
+      "support": 200
+    },
+    {
+      "class": "Impersonating Acquaintance",
+      "precision": 1.0,
+      "recall": 0.97,
+      "f1": 0.9848,
+      "support": 200
+    }
+  ],
+  "hyperparameter_search": [
+    {
+      "C": 0.5,
+      "train_accuracy": 0.9908,
+      "train_f1_macro": 0.9908,
+      "val_accuracy": 0.9675,
+      "val_f1_macro": 0.9675,
+      "gap_f1": 0.0233
+    },
+    {
+      "C": 1.0,
+      "train_accuracy": 0.9958,
+      "train_f1_macro": 0.9958,
+      "val_accuracy": 0.9712,
+      "val_f1_macro": 0.9713,
+      "gap_f1": 0.0245
+    },
+    {
+      "C": 2.0,
+      "train_accuracy": 0.9992,
+      "train_f1_macro": 0.9992,
+      "val_accuracy": 0.9737,
+      "val_f1_macro": 0.9738,
+      "gap_f1": 0.0254
+    },
+    {
+      "C": 5.0,
+      "train_accuracy": 1.0,
+      "train_f1_macro": 1.0,
+      "val_accuracy": 0.9737,
+      "val_f1_macro": 0.9738,
+      "gap_f1": 0.0262
+    },
+    {
+      "C": 10.0,
+      "train_accuracy": 1.0,
+      "train_f1_macro": 1.0,
+      "val_accuracy": 0.9737,
+      "val_f1_macro": 0.9738,
+      "gap_f1": 0.0262
+    },
+    {
+      "C": 20.0,
+      "train_accuracy": 1.0,
+      "train_f1_macro": 1.0,
+      "val_accuracy": 0.9737,
+      "val_f1_macro": 0.9738,
+      "gap_f1": 0.0262
+    }
+  ],
+  "learning_curve": {
+    "sizes": [
+      239,
+      599,
+      959,
+      1438,
+      1918,
+      2398
+    ],
+    "train_f1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9992
+    ],
+    "val_f1": [
+      0.9477,
+      0.9688,
+      0.9688,
+      0.9676,
+      0.97,
+      0.9738
+    ]
+  },
+  "confusion_matrix": [
+    [
+      195,
+      1,
+      4,
+      0
+    ],
+    [
+      2,
+      193,
+      5,
+      0
+    ],
+    [
+      0,
+      1,
+      199,
+      0
+    ],
+    [
+      0,
+      2,
+      4,
+      194
+    ]
+  ]
+}

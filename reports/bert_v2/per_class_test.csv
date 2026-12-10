@@ -1,0 +1,3 @@
+class,precision,recall,f1,support
+Normal,1.0,0.9987,0.9993,1511
+Fraud,0.9975,1.0,0.9988,799

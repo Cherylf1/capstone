@@ -1,0 +1,25 @@
+{
+  "llm_available": true,
+  "n": 15,
+  "n_escalated": 15,
+  "accuracy": 0.8,
+  "accuracy_escalated": 0.8,
+  "layers": {
+    "ml+llm_fusion": 15
+  },
+  "latency_all": {
+    "median": 3777.4,
+    "mean": 4840.4,
+    "p95": 7528.9,
+    "max": 11143.2
+  },
+  "latency_escalated": {
+    "median": 3777.4,
+    "max": 11143.2
+  },
+  "binary_backend": "bert",
+  "thresholds": {
+    "high": 0.95,
+    "low": 0.05
+  }
+}

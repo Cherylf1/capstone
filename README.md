@@ -89,14 +89,18 @@ ollama pull nomic-embed-text     # 可省略，缺失时回退到 qwen2.5
 
 ### 6. 邮件提醒（可选）
 
-授权码通过环境变量传入，不再写在代码里：
+发件账号、收件人和授权码全部通过环境变量传入，代码里不含任何真实账号：
 
 ```powershell
-$env:SENDER_PASSWORD="你的QQ邮箱SMTP授权码"        # 当前终端有效
-setx SENDER_PASSWORD "你的QQ邮箱SMTP授权码"        # 永久生效，需重开终端
+$env:SENDER_EMAIL="你的QQ邮箱@qq.com"
+$env:SENDER_PASSWORD="你的QQ邮箱SMTP授权码"
+$env:RECEIVER_EMAIL="接收提醒的邮箱"      # 可省略，留空则发给发件人自己
+
+setx SENDER_EMAIL "你的QQ邮箱@qq.com"     # 永久生效，需重开终端
+setx SENDER_PASSWORD "你的QQ邮箱SMTP授权码"
 ```
 
-未设置时会打印 `SMTP credential not configured, skipping email` 并跳过发信，不影响检测。
+`SMTP_SERVER` 和 `SMTP_PORT` 可选，默认 `smtp.qq.com:465`。未配置 `SENDER_EMAIL` 或 `SENDER_PASSWORD` 时会打印 `SMTP account or credential not configured` 并跳过发信，不影响检测。
 
 ## 模型权重
 
@@ -171,7 +175,9 @@ fraud_system.db            SQLite 主库（含 .db-wal / .db-shm，WAL 模式备
 | `JWT_EXPIRE_HOURS` | 24 | Token 有效期 |
 | `MAX_LOGIN_ATTEMPTS` / `LOCKOUT_MINUTES` | 5 / 15 | 登录失败锁定策略 |
 | `OLLAMA_URL` | `http://localhost:11434` | 本地模型地址 |
-| `SENDER_PASSWORD` | 空 | QQ 邮箱 SMTP 授权码 |
+| `SENDER_EMAIL` / `SENDER_PASSWORD` | 空 | 发件邮箱与 SMTP 授权码 |
+| `RECEIVER_EMAIL` | 同 `SENDER_EMAIL` | 提醒邮件收件人 |
+| `SMTP_SERVER` / `SMTP_PORT` | `smtp.qq.com` / `465` | SMTP 服务地址与 SSL 端口 |
 
 端口占用：8080 主应用、8000 举报平台、11434 Ollama、3306 MySQL。
 
@@ -193,7 +199,7 @@ fraud_system.db            SQLite 主库（含 .db-wal / .db-shm，WAL 模式备
 
 ## 安全与部署注意
 
-1. `auth.py` 中的 MySQL 密码和 `JWT_SECRET`、`email_notifier.py` 中的发件邮箱仍是硬编码默认值，交付或部署前请改为环境变量并轮换
+1. `auth.py` 中的 MySQL 密码和 `JWT_SECRET` 仍是硬编码默认值，交付或部署前请改为环境变量并轮换（邮件模块已完成环境变量改造）
 2. `fraud_system.db` 以明文存储短信内容与举报记录，演示、截图、提交前请清空真实数据
 3. `app.py` 绑定 `0.0.0.0:8080`，公网部署前应改为回环地址，并加反向代理与 HTTPS
 4. 仓库目前没有 LICENSE 文件，`sample/` 数据的版权限制以数据集原始协议为准

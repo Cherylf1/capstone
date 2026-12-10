@@ -10,12 +10,12 @@ from email.mime.multipart import MIMEMultipart
 from email.header import Header
 from datetime import datetime
 
-# ========== 配置（请填入你的 SMTP 授权码）==========
-SMTP_SERVER = "smtp.qq.com"
-SMTP_PORT = 465  # SSL 端口
-SENDER_EMAIL = "2959233802@qq.com"
-SENDER_PASSWORD = os.environ.get("SENDER_PASSWORD", "")  # QQ 邮箱 SMTP 授权码，从环境变量读取，不要写进代码
-RECEIVER_EMAIL = "2959233802@qq.com"  # 收件人，可以和发件人相同
+# ========== 配置（全部从环境变量读取，不要把真实账号写进代码）==========
+SMTP_SERVER = os.environ.get("SMTP_SERVER", "smtp.qq.com")
+SMTP_PORT = int(os.environ.get("SMTP_PORT", "465"))  # SSL 端口
+SENDER_EMAIL = os.environ.get("SENDER_EMAIL", "")
+SENDER_PASSWORD = os.environ.get("SENDER_PASSWORD", "")  # QQ 邮箱 SMTP 授权码
+RECEIVER_EMAIL = os.environ.get("RECEIVER_EMAIL", "") or SENDER_EMAIL  # 收件人，留空则发给发件人自己
 # ====================================================
 
 
@@ -32,9 +32,9 @@ def send_fraud_alert(sms_text: str, sender: str = None, risk_level: str = "中",
         detect_layer: 检测层级（rule_engine/ml_classifier/llm）
         risk_score: 风险评分
     """
-    # 如果授权码还没配置，直接跳过
-    if not SENDER_PASSWORD:
-        print("[EmailNotifier] SMTP credential not configured, skipping email")
+    # 发件账号或授权码没配置时直接跳过
+    if not SENDER_EMAIL or not SENDER_PASSWORD:
+        print("[EmailNotifier] SMTP account or credential not configured (SENDER_EMAIL / SENDER_PASSWORD), skipping email")
         return False
 
     try:
